@@ -7,6 +7,7 @@ import in.codifi.reports.req.model.LedgerReqModel;
 import in.codifi.reports.service.spec.LedgerServiceSpec;
 import in.codifi.reports.service.spec.TechExcelServiceSpec;
 import in.codifi.reports.utility.*;
+import io.quarkus.logging.Log;
 import net.sf.jasperreports.engine.*;
 import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
 import net.sf.jasperreports.engine.design.JasperDesign;
@@ -46,7 +47,6 @@ import java.util.zip.ZipOutputStream;
 
 import org.apache.poi.ss.usermodel.*;
 import org.apache.poi.util.IOUtils;
-import org.jfree.util.Log;
 
 import java.net.URL;
 
@@ -141,17 +141,14 @@ public class LedgerService implements LedgerServiceSpec {
                                 + " - " +
                                 LedgerUtility.convertToDateFormat(request.getToDate())
                 );
-
                 ledgerReportOutput.setVirtualBlock(LedgerUtility.convertToIndianCurrency(techExcelService.fetchVirtualBlockTechExcel(
                         request.getClientCode(),
                         request.getFromDate(),
                         request.getToDate()
                 )));
-
                 ledgerReportOutput.setListLedgerReport(ledgerReportList);
 
                 return prepareResponse.prepareSuccessResponseObject(ledgerReportOutput);
-
             } else {
                 return prepareResponse.prepareFailedResponse(AppConstants.REST_NO_DATA);
             }
@@ -214,7 +211,6 @@ public class LedgerService implements LedgerServiceSpec {
     @Override
     public RestResponse<GenericResponse> mailExcelLedgerReport(LedgerReqModel request) {
 
-        GenericResponse response = new GenericResponse();
         byte[] fileStream = null;
         UserDetailsForReportV1Result clientDetails = ledgerRepository.fetchUserDetails(request.getClientCode());
         try {
@@ -248,8 +244,7 @@ public class LedgerService implements LedgerServiceSpec {
                     "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
             );
             if(isMailSent){
-//                return prepareResponse.prepareSuccessResponseObject(fileStream);
-                return prepareResponse.prepareSuccessResponseObject("Success");
+                return prepareResponse.prepareSuccessResponseObject(AppConstants.SUCCESS_STATUS);
             } else {
                 return prepareResponse.prepareFailedResponse(AppConstants.FAILED_STATUS);
             }
@@ -373,7 +368,7 @@ public class LedgerService implements LedgerServiceSpec {
             Log.error("Exception occurred : ", e);
             throw new RuntimeException(e);
         }
-        return prepareResponse.prepareSuccessResponseObject("Success");
+        return prepareResponse.prepareSuccessResponseObject(AppConstants.SUCCESS_STATUS);
     }
 
     @Override

@@ -19,6 +19,7 @@ import javax.ws.rs.core.MultivaluedMap;
 import javax.ws.rs.core.UriInfo;
 import javax.ws.rs.ext.Provider;
 
+import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
 import org.eclipse.microprofile.jwt.JsonWebToken;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -72,6 +73,7 @@ public class AccessLogFilter implements ContainerRequestFilter, ContainerRespons
 			public void run() {
 				try {
 					objectMapper = new ObjectMapper();
+					objectMapper.registerModule(new JavaTimeModule());
 
 					AccessLogModel accLogModel = new AccessLogModel();
 					UriInfo uriInfo = requestContext.getUriInfo();

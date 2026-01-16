@@ -7,10 +7,9 @@ import in.codifi.reports.model.TechExcelApiDetailsV1Result;
 import in.codifi.reports.model.TechExcelLedgerReportData;
 import in.codifi.reports.repository.LedgerRepository;
 import in.codifi.reports.service.spec.TechExcelServiceSpec;
-import in.codifi.reports.utility.ApplicationMessages;
 import in.codifi.reports.utility.LedgerUtility;
 import in.codifi.reports.utility.TechExcelJsonParser;
-import org.jfree.util.Log;
+import io.quarkus.logging.Log;
 
 import javax.enterprise.context.ApplicationScoped;
 import javax.inject.Inject;
@@ -32,7 +31,10 @@ public class TechExcelService implements TechExcelServiceSpec {
     @Inject
     LedgerRepository ledgerRepository;
 
-    String reportName = "Ledger";
+    private static final String reportName = "Ledger";
+
+    private static final String DATA_NOT_FOUND = "Data not found.";
+
 
     public BigDecimal fetchVirtualBlockTechExcel(String clientCode, LocalDate fromDate, LocalDate toDate) {
         BigDecimal virtualBlock = BigDecimal.ZERO;
@@ -54,6 +56,7 @@ public class TechExcelService implements TechExcelServiceSpec {
                     .replace("#UrlDataYear", String.valueOf(techExcelApiDetailsResult.financialYear))
                     .replace("#Client_ID", clientCode);
 
+            Log.info("Calling tech excel API : "+techExcelURL);
             //  HTTP call (Java 11+ client)
             HttpClient httpClient = HttpClient.newHttpClient();
 
@@ -104,7 +107,7 @@ public class TechExcelService implements TechExcelServiceSpec {
 
             if (techExcelApiDetailsV1Result == null) {
                 ledgerReportDetails.setSuccess(false);
-                ledgerReportDetails.setMessage(ApplicationMessages.DATA_NOT_FOUND);
+                ledgerReportDetails.setMessage(DATA_NOT_FOUND);
                 return ledgerReportDetails;
             }
 
@@ -130,7 +133,6 @@ public class TechExcelService implements TechExcelServiceSpec {
                     .replace("#ClientCode", clientCode)
                     .replace("#COCDLIST", segment);
 
-
             // HTTP Call
             HttpClient httpClient = HttpClient.newHttpClient();
             LocalDateTime startTime = LocalDateTime.now();
@@ -152,7 +154,7 @@ public class TechExcelService implements TechExcelServiceSpec {
 
             if (response.body() == null || response.body().isBlank()) {
                 ledgerReportDetails.setSuccess(false);
-                ledgerReportDetails.setMessage(ApplicationMessages.DATA_NOT_FOUND);
+                ledgerReportDetails.setMessage(DATA_NOT_FOUND);
                 return ledgerReportDetails;
             }
 

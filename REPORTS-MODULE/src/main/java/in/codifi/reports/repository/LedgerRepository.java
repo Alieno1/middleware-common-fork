@@ -5,7 +5,8 @@ import in.codifi.reports.model.ReportSegmentsForClient;
 import in.codifi.reports.model.TechExcelApiDetailsV1Result;
 import in.codifi.reports.model.UserDetailsForReportV1Result;
 import io.quarkus.agroal.DataSource;
-import org.jfree.util.Log;
+import io.quarkus.cache.CacheResult;
+import io.quarkus.logging.Log;
 
 import javax.enterprise.context.ApplicationScoped;
 import javax.inject.Inject;
@@ -25,6 +26,7 @@ public class LedgerRepository {
     @DataSource("comet")
     javax.sql.DataSource cometDataSource;
 
+    @CacheResult(cacheName = "tech-excel-api-details")
     public TechExcelApiDetailsV1Result getTechExcelApiDetails(
             String apiCode,
             LocalDate fromDate,
@@ -94,6 +96,7 @@ public class LedgerRepository {
         }
     }
 
+    @CacheResult(cacheName = "user-details")
     public UserDetailsForReportV1Result fetchUserDetails(String clientCode) {
 
         String sql = "{ call dbo.GetUserDetailsForReport_V1(?) }";
@@ -158,6 +161,7 @@ public class LedgerRepository {
         return list;
     }
 
+    @CacheResult(cacheName = "financial-years")
     public List<FinancialYearsForReport> fetchFinancialYearsForReport() throws Exception {
 
         List<FinancialYearsForReport> list = new ArrayList<>();

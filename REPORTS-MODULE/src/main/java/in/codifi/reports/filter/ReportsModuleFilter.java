@@ -20,10 +20,6 @@ import javax.servlet.http.HttpServletRequest;
 import org.jboss.logging.Logger;
 import org.springframework.stereotype.Component;
 
-/**
- * @author mohup
- *
- */
 @Component
 @WebFilter
 public class ReportsModuleFilter implements Filter {
