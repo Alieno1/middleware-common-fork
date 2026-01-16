@@ -209,6 +209,15 @@
 			<groupId>io.quarkus</groupId>
 			<artifactId>quarkus-jackson</artifactId>
 		</dependency>
+		<dependency>
+			<groupId>io.quarkus</groupId>
+			<artifactId>quarkus-cache</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>com.fasterxml.jackson.datatype</groupId>
+			<artifactId>jackson-datatype-jsr310</artifactId>
+			<version>2.13.0</version> <!-- Use the appropriate version based on your Jackson version -->
+		</dependency>
 	</dependencies>
 	<build>
 		<plugins>

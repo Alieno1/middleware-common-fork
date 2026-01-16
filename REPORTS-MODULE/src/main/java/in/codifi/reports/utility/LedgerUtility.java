@@ -1,7 +1,7 @@
 package in.codifi.reports.utility;
 
+import io.quarkus.logging.Log;
 import org.apache.commons.lang3.StringUtils;
-import org.jfree.util.Log;
 
 import java.math.BigDecimal;
 import java.text.DecimalFormat;
@@ -48,7 +48,7 @@ public class LedgerUtility {
             }
             return "₹" + INDIAN_CURRENCY_FORMAT.format(amount);
         } catch (Exception ex) {
-//            logger.error("Error converting amount to Indian currency", ex);
+            Log.error("Error converting amount to Indian currency", ex);
             return "₹0.00";
         }
     }
@@ -64,7 +64,7 @@ public class LedgerUtility {
             }
             return INDIAN_CURRENCY_FORMAT.format(amount);
         } catch (Exception ex) {
-//            logger.error("Error converting amount to Indian currency", ex);
+            Log.error("Error converting amount to Indian currency", ex);
             return "0.00";
         }
     }
@@ -123,7 +123,7 @@ public class LedgerUtility {
             }
             return date.format(DATE_FORMATTER);
         } catch (Exception ex) {
-//            logger.error("Error converting date", ex);
+            Log.error("Error converting date", ex);
             return "";
         }
     }
@@ -138,7 +138,7 @@ public class LedgerUtility {
             }
             return dateTime.toLocalDate().format(DATE_FORMATTER);
         } catch (Exception ex) {
-//            logger.error("Error converting datetime", ex);
+            Log.error("Error converting datetime", ex);
             return "";
         }
     }
@@ -153,6 +153,7 @@ public class LedgerUtility {
 //            if (logger != null) {
 //                logger.error("Error formatting date time", ex);
 //            }
+            Log.error("Error formatting date time", ex);
             return "";
         }
     }
@@ -161,6 +162,7 @@ public class LedgerUtility {
         try {
             return LocalDateTime.parse(value, DATE_TIME_FORMATTER);
         } catch (Exception e) {
+            Log.error("Error parsing date", e);
             return null;
         }
     }

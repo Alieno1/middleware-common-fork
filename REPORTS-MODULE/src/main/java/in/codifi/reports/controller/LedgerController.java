@@ -104,19 +104,8 @@ public class LedgerController implements LedgerControllerSpec {
     @Override
     public Response downloadPDFLedgerReport(LedgerReqModel request) {
         Log.info("Request : " + request.toString());
-//        ClinetInfoModel info = appUtil.getClientInfo();
-//        if (info == null || StringUtil.isNullOrEmpty(info.getUserId())) {
-//            Log.error("Client info is null");
-//            return prepareResponse.prepareFailedResponse(AppConstants.FAILED_STATUS);
-//        } else if (StringUtil.isNullOrEmpty(info.getUcc())) {
-//            return prepareResponse.prepareFailedResponse(AppConstants.GUEST_USER_ERROR);
-//        }
-//        return ledgerService.downloadPDFLedgerReport(request);
-
         byte[] pdf = ledgerService.downloadPDFLedgerReport(request);
-
         return Response.ok(pdf)
-//        return Response.ok(AppConstants.SUCCESS_STATUS)
                 .header("Content-Disposition",
                         "attachment; filename=LedgerReport.pdf")
                 .build();
@@ -181,6 +170,7 @@ public class LedgerController implements LedgerControllerSpec {
 
     @Override
     public RestResponse<GenericResponse> listFinancialYearsForReport() {
+        Log.info("listFinancialYearsForReport request: ");
         ClinetInfoModel info = appUtil.getClientInfo();
         if (info == null || StringUtil.isNullOrEmpty(info.getUserId())) {
             Log.error("Client info is null");

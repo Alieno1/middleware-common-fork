@@ -4,6 +4,7 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import in.codifi.reports.model.TechExcelContractNoteReportData;
 import in.codifi.reports.model.TechExcelLedgerReportData;
+import io.quarkus.logging.Log;
 
 import java.math.BigDecimal;
 import java.util.ArrayList;
@@ -13,17 +14,6 @@ import java.util.List;
 public class TechExcelJsonParser {
 
     private static final ObjectMapper mapper = new ObjectMapper();
-
-//    public static List<TechExcelLedgerReportData> parse(String json) {
-//        try {
-//            return mapper.readValue(
-//                    json,
-//                    new TypeReference<List<TechExcelLedgerReportData>>() {}
-//            );
-//        } catch (Exception e) {
-//            throw new RuntimeException("Failed to parse TechExcel response", e);
-//        }
-//    }
 
     public static List<TechExcelLedgerReportData> parse(String json) throws Exception {
 
@@ -94,11 +84,11 @@ public class TechExcelJsonParser {
             data.setCredit(credit);
 
             if (!data.getPunchTime().isBlank()) {
-                data.setEntryDateTime(LedgerUtility.parseDateTime(data.getPunchTime()));
+                data.setEntryDateTime(LedgerUtility.parseDateTimeSafe(data.getPunchTime()));
             }
 
             if (!data.getVoucherDate().isBlank()) {
-                data.setVoucherDt(LedgerUtility.parseDateTime(data.getVoucherDate()));
+                data.setVoucherDt(LedgerUtility.parseDateTimeSafe(data.getVoucherDate()));
             }
 
             // Filter like .NET code
@@ -151,6 +141,7 @@ public class TechExcelJsonParser {
             return result;
 
         } catch (Exception e) {
+            Log.error("Failed to parse TechExcel response. ", e);
             throw new RuntimeException("Failed to parse TechExcel response", e);
         }
     }
