@@ -16,7 +16,7 @@
 		<skipITs>true</skipITs>
 		<surefire-plugin.version>3.0.0-M7</surefire-plugin.version>
 		<wiremock.version>2.33.2</wiremock.version>
-		<crypto.path>C:\Swapnil\Workspace\Ledger\REPORTS-MODULE\src\main\resources\lib\crypto-1.0.0.jar</crypto.path>
+		<crypto.path>D:\Workspace\middleware-common-fork\REPORTS-MODULE\src\main\resources\lib\crypto-1.0.0.jar</crypto.path>
 	</properties>
 	<dependencyManagement>
 		<dependencies>
